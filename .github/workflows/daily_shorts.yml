@@ -1,11 +1,9 @@
-name: Daily History 101 Mandarin Shorts (3x/day)
+name: Daily History 101 Mandarin Shorts (4x/day)
 
 on:
   schedule:
-    # Runs 3 times daily (Malaysia / UTC+8: 09:00, 14:00, 20:00)
-    # Want 2x/day? Change to: '0 1,12 * * *'
-    # Want 4x/day? Change to: '0 1,5,9,13 * * *'
-    - cron: '0 1,6,12 * * *'
+    # Runs 4 times daily (Malaysia / UTC+8: 09:00, 13:00, 17:00, 21:00)
+    - cron: '0 1,5,9,13 * * *'
   workflow_dispatch:
     inputs:
       count:
@@ -28,7 +26,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg and Chinese Fonts
+      - name: Install FFmpeg and Traditional Chinese Fonts
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
@@ -44,7 +42,10 @@ jobs:
 
       - name: Generate Mandarin History Short(s)
         env:
-          TTS_VOICE: ${{ vars.TTS_VOICE || 'zh-CN-YunjianNeural' }}
+          # Odd episodes = Female voice, Even episodes = Male voice (configurable via repo Variables)
+          TTS_VOICE_FEMALE: ${{ vars.TTS_VOICE_FEMALE || 'zh-CN-XiaoxiaoNeural' }}
+          TTS_VOICE_MALE: ${{ vars.TTS_VOICE_MALE || 'zh-CN-YunjianNeural' }}
+          MUSIC_VOLUME: ${{ vars.MUSIC_VOLUME || '0.24' }}
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

@@ -26,16 +26,16 @@ def has_youtube_credentials() -> bool:
 def build_youtube_description(episode: dict[str, Any]) -> str:
     extra = episode.get("description_extra", "")
     lines = [
-        f"📜 History 101 世界史编年｜第 {int(episode['episode']):02d} 集",
-        f"⏳ 时间：{episode['year_label']} ({episode['year_short']})",
-        f"🌍 文明/地区：{episode['era']} · {episode['region']}",
+        f"📜 History 101 世界史編年｜第 {int(episode['episode']):02d} 集",
+        f"⏳ 時間：{episode['year_label']} ({episode['year_short']})",
+        f"🌍 文明／地區：{episode['era']} · {episode['region']}",
         "",
         extra,
         "",
-        "每天更新 2~4 集，带你从公元前(BC)一路学到公元后(AD)！",
-        "欢迎订阅频道并在评论区留下你最想了解的历史事件 👇",
+        "每天更新 4 集，帶你從公元前(BC)一路學到公元後(AD)！",
+        "歡迎訂閱頻道並在留言區留下你最想了解的歷史事件 👇",
         "",
-        " ".join(f"#{tag.lstrip('#')}" for tag in episode.get("tags", ["世界历史", "Shorts"])),
+        " ".join(f"#{tag.lstrip('#')}" for tag in episode.get("tags", ["世界歷史", "Shorts"])),
     ]
     return "\n".join(lines).strip()
 
@@ -68,10 +68,10 @@ def upload_short_to_youtube(
         "snippet": {
             "title": episode["title"][:100],
             "description": build_youtube_description(episode),
-            "tags": episode.get("tags", ["世界历史", "历史科普", "Shorts"]),
+            "tags": episode.get("tags", ["世界歷史", "歷史科普", "Shorts"]),
             "categoryId": YOUTUBE_CATEGORY_ID,
-            "defaultLanguage": "zh-Hans",
-            "defaultAudioLanguage": "zh-Hans",
+            "defaultLanguage": "zh-Hant",
+            "defaultAudioLanguage": "zh",
         },
         "status": {
             "privacyStatus": privacy_status,

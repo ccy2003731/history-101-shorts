@@ -60,14 +60,14 @@ def _create_scene_overlay_png(
         alpha = int(235 * (i / bot_grad_h) ** 1.2)
         draw.line([(0, y), (VIDEO_WIDTH, y)], fill=(8, 7, 6, alpha))
 
-    bold_font_path = find_cjk_font(bold=True)
-    reg_font_path = find_cjk_font(bold=False)
+    bold_font_path, bold_font_idx = find_cjk_font(bold=True)
+    reg_font_path, reg_font_idx = find_cjk_font(bold=False)
 
-    ep_font = ImageFont.truetype(bold_font_path, 34)
-    year_font = ImageFont.truetype(bold_font_path, 66)
-    era_font = ImageFont.truetype(reg_font_path, 34)
-    label_font = ImageFont.truetype(bold_font_path, 40)
-    sub_font = ImageFont.truetype(bold_font_path, 58)
+    ep_font = ImageFont.truetype(bold_font_path, 34, index=bold_font_idx)
+    year_font = ImageFont.truetype(bold_font_path, 66, index=bold_font_idx)
+    era_font = ImageFont.truetype(reg_font_path, 34, index=reg_font_idx)
+    label_font = ImageFont.truetype(bold_font_path, 40, index=bold_font_idx)
+    sub_font = ImageFont.truetype(bold_font_path, 58, index=bold_font_idx)
 
     gold = (232, 192, 108, 255)
     cream = (245, 238, 224, 255)
@@ -134,7 +134,7 @@ def _create_scene_overlay_png(
         k_text_y = ky1 + (ky2 - ky1 - kh) // 2 - kb[1]
         draw.text((kx, k_text_y), key_label, font=label_font, fill=(18, 14, 10, 255))
 
-    # Crisp bold Mandarin subtitles (safe zone: y ~ 1390..1650, clear of Shorts buttons & bottom description)
+    # Crisp bold Traditional Chinese subtitles (safe zone: y ~ 1390..1650)
     narration = scene["narration"]
     max_sub_width = VIDEO_WIDTH - 190  # Leave right-side margin for YouTube Shorts like/comment icons
     lines = _wrap_cjk_text(narration, sub_font, max_sub_width, draw)
@@ -165,14 +165,31 @@ def _create_scene_overlay_png(
     overlay.save(out_png, format="PNG")
 
 
-def _find_music_track() -> Path | None:
+def _find_music_track(episode: dict[str, Any]) -> Path | None:
+    """Pick war-drum or classical historical track based on episode theme, or rotate available tracks."""
     if not MUSIC_DIR.exists():
         return None
+    tracks: list[Path] = []
     for ext in ("*.mp3", "*.wav", "*.m4a", "*.ogg"):
-        files = sorted(MUSIC_DIR.glob(ext))
-        if files:
-            return files[0]
-    return None
+        tracks.extend(sorted(MUSIC_DIR.glob(ext)))
+    if not tracks:
+        return None
+    if len(tracks) == 1:
+        return tracks[0]
+
+    text_blob = f"{episode.get('title', '')} {episode.get('era', '')} {episode.get('description_extra', '')}"
+    war_keywords = ("戰", "伐", "滅", "鐵騎", "征服", "帝國", "火山", "革命", "凱撒", "統一", "秦", "亞歷山大")
+    is_war_epic = any(kw in text_blob for kw in war_keywords)
+
+    war_tracks = [t for t in tracks if any(k in t.name.lower() for k in ("war", "drum", "battle", "epic"))]
+    classic_tracks = [t for t in tracks if t not in war_tracks]
+
+    ep_num = int(episode.get("episode", 1))
+    if is_war_epic and war_tracks:
+        return war_tracks[ep_num % len(war_tracks)]
+    if not is_war_epic and classic_tracks:
+        return classic_tracks[ep_num % len(classic_tracks)]
+    return tracks[ep_num % len(tracks)]
 
 
 def _run_ffmpeg(args: list[str]) -> None:
@@ -288,9 +305,10 @@ def render_short_video(
         ]
     )
 
-    # Mix optional royalty-free music (from assets/music/) OR gentle documentary ambient pad
-    music_track = _find_music_track()
+    # Mix royalty-free war-drum / historical classical music (from assets/music/) OR gentle ambient pad
+    music_track = _find_music_track(episode)
     if music_track is not None:
+        print(f"  [Music] {music_track.name} (volume={MUSIC_VOLUME})")
         _run_ffmpeg(
             [
                 "-i",

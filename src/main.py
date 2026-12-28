@@ -8,7 +8,7 @@ import os
 import shutil
 from pathlib import Path
 
-from src.config import OUTPUT_DIR, TTS_VOICE, YOUTUBE_PRIVACY_STATUS, ensure_directories
+from src.config import OUTPUT_DIR, YOUTUBE_PRIVACY_STATUS, ensure_directories, get_voice_for_episode
 from src.script_generator import get_episode_for_run, mark_episode_generated
 from src.tts_engine import synthesize_scene_audio
 from src.video_renderer import render_short_video
@@ -36,15 +36,17 @@ def produce_one_short(
     force_ai: bool = False,
     upload: bool = False,
     privacy: str = YOUTUBE_PRIVACY_STATUS,
-    voice: str = TTS_VOICE,
+    voice: str | None = None,
     keep_temp: bool = False,
 ) -> Path:
     ensure_directories()
     episode, curriculum_idx = get_episode_for_run(episode_number=episode_number, force_ai=force_ai)
     ep_num = int(episode["episode"])
     slug = episode["year_short"].replace(" ", "_")
+    selected_voice, voice_label = get_voice_for_episode(ep_num, override_voice=voice)
 
     print(f"\n=== Generating Episode {ep_num:02d}: {episode['title']} ===")
+    print(f"  [Voice] {selected_voice} ({voice_label})")
     work_dir = OUTPUT_DIR / f"_work_ep{ep_num:02d}"
     if work_dir.exists():
         shutil.rmtree(work_dir)
@@ -54,7 +56,7 @@ def produce_one_short(
     for idx, scene in enumerate(episode["scenes"]):
         print(f"  [Scene {idx + 1}/{len(episode['scenes'])}] TTS + Visual: {scene['key_label']}")
         audio_path = work_dir / f"voice_{idx:02d}.mp3"
-        duration = synthesize_scene_audio(scene["narration"], audio_path, voice=voice)
+        duration = synthesize_scene_audio(scene["narration"], audio_path, voice=selected_voice)
         bg_path = get_scene_background(scene, episode, idx)
         scene_assets.append(
             {
@@ -78,6 +80,8 @@ def produce_one_short(
     meta_path = OUTPUT_DIR / f"History101_EP{ep_num:02d}_{slug}.metadata.json"
     meta_payload = {
         "episode": ep_num,
+        "voice": selected_voice,
+        "voice_type": voice_label,
         "title": episode["title"],
         "description": build_youtube_description(episode),
         "tags": episode.get("tags", []),
@@ -106,11 +110,11 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="History 101 Mandarin YouTube Shorts Automation")
     parser.add_argument("--episode", type=int, default=None, help="Generate a specific episode number (e.g. 1)")
-    parser.add_argument("--count", type=int, default=1, help="How many consecutive Shorts to generate (e.g. 3)")
+    parser.add_argument("--count", type=int, default=1, help="How many consecutive Shorts to generate (e.g. 4)")
     parser.add_argument("--use-ai", action="store_true", help="Force generating brand-new episode via Gemini/Groq")
     parser.add_argument("--upload", action="store_true", help="Upload generated Short(s) to YouTube")
     parser.add_argument("--privacy", default=YOUTUBE_PRIVACY_STATUS, choices=["private", "unlisted", "public"])
-    parser.add_argument("--voice", default=TTS_VOICE, help="edge-tts Mandarin voice name")
+    parser.add_argument("--voice", default=None, help="Optional edge-tts voice override (default: odd=female, even=male)")
     parser.add_argument("--keep-temp", action="store_true", help="Keep intermediate render files")
     args = parser.parse_args()
 

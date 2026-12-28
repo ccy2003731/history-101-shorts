@@ -61,32 +61,33 @@ def generate_next_episode_with_llm(existing_episodes: list[dict[str, Any]]) -> d
     next_ep_num = len(existing_episodes) + 1
     covered = [f"EP{e['episode']}: {e['year_short']} - {e['title']}" for e in existing_episodes[-25:]]
 
-    prompt = f"""你是一位顶级的中文世界史科普老师，正在制作一个从公元前(BC)到公元后(AD)的全球历史教学 YouTube Shorts 频道《History 101 世界史编年》。
+    prompt = f"""你是一位頂級的繁體中文世界史科普老師，正在製作一個從公元前(BC)到公元後(AD)的全球歷史教學 YouTube Shorts 頻道《History 101 世界史編年》。
 
-目前已制作过的最近剧集（请绝对不要重复相同事件）：
+目前已製作過的最近劇集（請絕對不要重複相同事件）：
 {chr(10).join(covered)}
 
-请创作第 {next_ep_num} 集，挑选一个尚未讲过的重大世界历史事件（横跨美索不达米亚、古埃及、古印度、中国、古希腊、波斯、古罗马、玛雅、阿拉伯、中世纪欧洲、文艺复兴、奥斯曼、大航海、启蒙运动、工业革命或近现代史，尽量贴近按时间线推进或补全重要历史节点）。
+請創作第 {next_ep_num} 集，挑選一個尚未講過的重大世界歷史事件（橫跨美索不達米亞、古埃及、古印度、中國、古希臘、波斯、古羅馬、馬雅、阿拉伯、中世紀歐洲、文藝復興、奧斯曼、大航海、啟蒙運動、工業革命或近現代史，盡量按時間線推進或補全重要歷史節點）。
 
-严格要求：
-1. 返回纯 JSON 对象，不要附加解释文字。
-2. 总旁白控制在 140~180 个汉字左右（朗读约 35~48 秒），分成 5 个 scenes。
-3. 第 1 句必须是 2 秒抓人眼球的悬念开场（Hook），第 5 句给出简短总结和互动提问。
-4. 每个 scene 必须包含：
-   - narration: 22~38 个汉字的自然口语普通话旁白
-   - visual_query: 3~6 个英文关键词，用于 Wikimedia Commons 搜索真实历史文物、油画、古建筑或古地图
-   - key_label: 8~14 个汉字的屏幕重点标签
+嚴格要求：
+1. 所有中文字（標題、旁白、年代、地區、標籤）必須 100% 使用「繁體中文（正體中文）」，不可混入簡體字！
+2. 返回純 JSON 物件，不要附加解釋文字。
+3. 總旁白控制在 140~180 個中文字左右（朗讀約 35~48 秒），分成 5 個 scenes。
+4. 第 1 句必須是 2 秒抓人眼球的懸念開場（Hook），第 5 句給出簡短總結和互動提問。
+5. 每個 scene 必須包含：
+   - narration: 22~38 個中文字的自然口語普通話旁白（繁體中文）
+   - visual_query: 3~6 個英文關鍵詞，用於 Wikipedia / Wikimedia Commons 搜尋真實歷史文物、油畫、古建築或古地圖
+   - key_label: 8~14 個中文字的螢幕重點標籤（繁體中文）
 
-JSON 格式示例：
+JSON 格式範例：
 {{
   "episode": {next_ep_num},
   "year_label": "公元前 509 年",
   "year_short": "509 BC",
-  "era": "古典时代 · 罗马共和国",
-  "region": "欧洲 · 意大利",
+  "era": "古典時代 · 羅馬共和國",
+  "region": "歐洲 · 義大利",
   "title": "【世界史{next_ep_num:02d}】公元前509年：... #Shorts",
-  "description_extra": "一句话历史背景说明。",
-  "tags": ["世界历史", "历史科普", "公元前", "Shorts"],
+  "description_extra": "一句話歷史背景說明（繁體中文）。",
+  "tags": ["世界歷史", "歷史科普", "公元前", "Shorts"],
   "scenes": [
     {{
       "narration": "...",

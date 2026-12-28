@@ -21,12 +21,12 @@ VIDEO_HEIGHT = 1920
 VIDEO_FPS = 30
 
 # Free Mandarin neural voices via edge-tts:
-# - zh-CN-YunjianNeural  (Deep documentary male - great for history)
-# - zh-CN-YunxiNeural    (Warm engaging male)
-# - zh-CN-XiaoxiaoNeural (Clear expressive female)
-# - zh-TW-YunJheNeural   (Taiwan Mandarin male)
-TTS_VOICE = os.getenv("TTS_VOICE", "zh-CN-YunjianNeural")
-TTS_RATE = os.getenv("TTS_RATE", "+6%")
+#   Odd episodes (1, 3, 5...): Female voice
+#   Even episodes (2, 4, 6...): Male voice
+TTS_VOICE_FEMALE = os.getenv("TTS_VOICE_FEMALE", "zh-CN-XiaoxiaoNeural")
+TTS_VOICE_MALE = os.getenv("TTS_VOICE_MALE", "zh-CN-YunjianNeural")
+TTS_VOICE = os.getenv("TTS_VOICE", "")  # Optional manual override; empty = alternate odd/even
+TTS_RATE = os.getenv("TTS_RATE", "+5%")
 TTS_PITCH = os.getenv("TTS_PITCH", "+0Hz")
 
 # Optional free-tier LLM API keys for infinite episode generation
@@ -38,54 +38,70 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 # Optional free Pexels API key for extra stock visuals
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()
 
-# Audio ambience
+# Background music (war drums / historical classical tracks in assets/music/)
 ENABLE_AMBIENT_PAD = os.getenv("ENABLE_AMBIENT_PAD", "true").lower() == "true"
-MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.10"))
+MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.24"))
 
 # YouTube upload defaults
 YOUTUBE_PRIVACY_STATUS = os.getenv("YOUTUBE_PRIVACY_STATUS", "private")  # private | unlisted | public
 YOUTUBE_CATEGORY_ID = os.getenv("YOUTUBE_CATEGORY_ID", "27")  # 27 = Education
 
 
-def find_cjk_font(bold: bool = True) -> str:
-    """Locate a crisp Chinese-capable font on Windows, macOS, or Linux."""
+def get_voice_for_episode(episode_number: int, override_voice: str | None = None) -> tuple[str, str]:
+    """Return (voice_name, label). Odd episodes = Female, Even episodes = Male."""
+    if override_voice and override_voice.strip():
+        return override_voice.strip(), "Custom"
+    if TTS_VOICE.strip():
+        return TTS_VOICE.strip(), "Custom"
+    if int(episode_number) % 2 == 1:
+        return TTS_VOICE_FEMALE, "Female (Odd EP)"
+    return TTS_VOICE_MALE, "Male (Even EP)"
+
+
+def find_cjk_font(bold: bool = True) -> tuple[str, int]:
+    """Locate a Traditional Chinese-capable font and TTC face index on Windows, macOS, or Linux.
+
+    On Linux Noto CJK TTC collections: index 3 = TC (Traditional Chinese).
+    """
     env_font = os.getenv("CJK_FONT_PATH", "").strip()
     if env_font and Path(env_font).exists():
-        return env_font
+        return env_font, int(os.getenv("CJK_FONT_INDEX", "0"))
 
     if bold:
-        candidates = [
-            # Linux Noto CJK (Ubuntu / GitHub Actions)
-            "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
-            "/usr/share/fonts/noto-cjk/NotoSerifCJK-Bold.ttc",
-            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
-            # Windows (C:\History 101)
-            r"C:\Windows\Fonts\msyhbd.ttc",
-            r"C:\Windows\Fonts\simhei.ttf",
-            r"C:\Windows\Fonts\msyh.ttc",
-            # macOS
-            "/System/Library/Fonts/STHeiti Medium.ttc",
-            "/System/Library/Fonts/PingFang.ttc",
+        candidates: list[tuple[str, int]] = [
+            # Linux Noto CJK TC (Ubuntu / GitHub Actions) — index 3 is TC!
+            ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 3),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 3),
+            ("/usr/share/fonts/noto-cjk/NotoSerifCJK-Bold.ttc", 3),
+            ("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
+            # Windows Traditional Chinese (Microsoft JhengHei Bold -> YaHei Bold fallback)
+            (r"C:\Windows\Fonts\msjhbd.ttc", 0),
+            (r"C:\Windows\Fonts\msjh.ttc", 0),
+            (r"C:\Windows\Fonts\msyhbd.ttc", 0),
+            (r"C:\Windows\Fonts\simhei.ttf", 0),
+            # macOS Traditional Chinese
+            ("/System/Library/Fonts/PingFang.ttc", 1),
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
         ]
     else:
         candidates = [
-            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
-            r"C:\Windows\Fonts\msyh.ttc",
-            r"C:\Windows\Fonts\simsun.ttc",
-            "/System/Library/Fonts/PingFang.ttc",
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 3),
+            ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 3),
+            ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 3),
+            ("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
+            (r"C:\Windows\Fonts\msjh.ttc", 0),
+            (r"C:\Windows\Fonts\mingliu.ttc", 0),
+            (r"C:\Windows\Fonts\msyh.ttc", 0),
+            ("/System/Library/Fonts/PingFang.ttc", 1),
         ]
 
-    for path in candidates:
+    for path, face_idx in candidates:
         if Path(path).exists():
-            return path
+            return path, face_idx
 
     raise FileNotFoundError(
-        "No Chinese font found. On Linux install 'fonts-noto-cjk'; "
-        "on Windows ensure Microsoft YaHei (msyhbd.ttc) exists or set CJK_FONT_PATH."
+        "No Traditional Chinese font found. On Linux install 'fonts-noto-cjk'; "
+        "on Windows ensure Microsoft JhengHei (msjhbd.ttc) exists or set CJK_FONT_PATH."
     )
 
 

@@ -244,10 +244,10 @@ def create_historical_fallback_canvas(
         )
 
     # Decorative inner emblem with Year + Key Label
-    bold_font_path = find_cjk_font(bold=True)
-    year_font = ImageFont.truetype(bold_font_path, 86)
-    era_font = ImageFont.truetype(bold_font_path, 44)
-    label_font = ImageFont.truetype(bold_font_path, 52)
+    bold_font_path, bold_font_idx = find_cjk_font(bold=True)
+    year_font = ImageFont.truetype(bold_font_path, 86, index=bold_font_idx)
+    era_font = ImageFont.truetype(bold_font_path, 44, index=bold_font_idx)
+    label_font = ImageFont.truetype(bold_font_path, 52, index=bold_font_idx)
 
     # Center card
     draw.rounded_rectangle(
