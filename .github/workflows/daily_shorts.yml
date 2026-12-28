@@ -2,8 +2,9 @@ name: Daily History 101 Mandarin Shorts (4x/day)
 
 on:
   schedule:
-    # Runs 4 times daily (Malaysia / UTC+8: 09:00, 13:00, 17:00, 21:00)
-    - cron: '0 1,5,9,13 * * *'
+    # Off-peak minute (:42) avoids GitHub's heavy :00 queue delay so uploads land right around
+    # 09:00, 13:00, 17:00, 21:00 Malaysia time (UTC+8)
+    - cron: '42 0,4,8,12 * * *'
   workflow_dispatch:
     inputs:
       count:
