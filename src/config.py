@@ -43,7 +43,7 @@ ENABLE_AMBIENT_PAD = os.getenv("ENABLE_AMBIENT_PAD", "true").lower() == "true"
 MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.24"))
 
 # YouTube upload defaults
-YOUTUBE_PRIVACY_STATUS = os.getenv("YOUTUBE_PRIVACY_STATUS", "private")  # private | unlisted | public
+YOUTUBE_PRIVACY_STATUS = os.getenv("YOUTUBE_PRIVACY_STATUS", "public")  # public | unlisted | private
 YOUTUBE_CATEGORY_ID = os.getenv("YOUTUBE_CATEGORY_ID", "27")  # 27 = Education
 
 

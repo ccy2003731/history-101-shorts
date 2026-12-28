@@ -25,14 +25,21 @@ def has_youtube_credentials() -> bool:
 
 def build_youtube_description(episode: dict[str, Any]) -> str:
     extra = episode.get("description_extra", "")
+    series_name = episode.get("series_name", "世界史編年")
+    series_ep = int(episode.get("series_episode", episode["episode"]))
+    series_tagline = (
+        "每天更新 4 集，帶你縱覽中華五千年文明興衰！"
+        if "中華" in series_name
+        else "每天更新 4 集，帶你從公元前(BC)一路學到公元後(AD)！"
+    )
     lines = [
-        f"📜 History 101 世界史編年｜第 {int(episode['episode']):02d} 集",
+        f"📜 History 101 {series_name}｜第 {series_ep:02d} 集",
         f"⏳ 時間：{episode['year_label']} ({episode['year_short']})",
         f"🌍 文明／地區：{episode['era']} · {episode['region']}",
         "",
         extra,
         "",
-        "每天更新 4 集，帶你從公元前(BC)一路學到公元後(AD)！",
+        series_tagline,
         "歡迎訂閱頻道並在留言區留下你最想了解的歷史事件 👇",
         "",
         " ".join(f"#{tag.lstrip('#')}" for tag in episode.get("tags", ["世界歷史", "Shorts"])),

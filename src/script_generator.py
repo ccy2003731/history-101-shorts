@@ -57,16 +57,18 @@ def _extract_json_object(raw_text: str) -> dict[str, Any]:
 
 
 def generate_next_episode_with_llm(existing_episodes: list[dict[str, Any]]) -> dict[str, Any]:
-    """Use free Gemini or Groq API to generate the next chronological BC->AD Mandarin history episode."""
+    """Use free Gemini or Groq API to continue generating Traditional Chinese 中華五千年 episodes."""
     next_ep_num = len(existing_episodes) + 1
-    covered = [f"EP{e['episode']}: {e['year_short']} - {e['title']}" for e in existing_episodes[-25:]]
+    china_count = sum(1 for e in existing_episodes if "中華" in e.get("series_name", ""))
+    next_series_ep = china_count + 1
+    covered = [f"EP{e['episode']}: {e['year_short']} - {e['title']}" for e in existing_episodes[-30:]]
 
-    prompt = f"""你是一位頂級的繁體中文世界史科普老師，正在製作一個從公元前(BC)到公元後(AD)的全球歷史教學 YouTube Shorts 頻道《History 101 世界史編年》。
+    prompt = f"""你是一位頂級的繁體中文歷史科普老師，正在製作 YouTube Shorts 系列《History 101 · 中華五千年》——深入講述中國五千年歷史（從三皇五帝、夏商周、春秋戰國、秦漢、三國魏晉、隋唐、宋元明清到近現代的重大戰役、帝王、科技發明、文化奇蹟與制度變革）。
 
 目前已製作過的最近劇集（請絕對不要重複相同事件）：
 {chr(10).join(covered)}
 
-請創作第 {next_ep_num} 集，挑選一個尚未講過的重大世界歷史事件（橫跨美索不達米亞、古埃及、古印度、中國、古希臘、波斯、古羅馬、馬雅、阿拉伯、中世紀歐洲、文藝復興、奧斯曼、大航海、啟蒙運動、工業革命或近現代史，盡量按時間線推進或補全重要歷史節點）。
+請創作《中華五千年》第 {next_series_ep} 集（總第 {next_ep_num} 集），挑選一個尚未講過、極具故事張力的中國歷史事件或人物。
 
 嚴格要求：
 1. 所有中文字（標題、旁白、年代、地區、標籤）必須 100% 使用「繁體中文（正體中文）」，不可混入簡體字！
@@ -75,23 +77,25 @@ def generate_next_episode_with_llm(existing_episodes: list[dict[str, Any]]) -> d
 4. 第 1 句必須是 2 秒抓人眼球的懸念開場（Hook），第 5 句給出簡短總結和互動提問。
 5. 每個 scene 必須包含：
    - narration: 22~38 個中文字的自然口語普通話旁白（繁體中文）
-   - visual_query: 3~6 個英文關鍵詞，用於 Wikipedia / Wikimedia Commons 搜尋真實歷史文物、油畫、古建築或古地圖
+   - visual_query: 3~6 個英文關鍵詞，用於 Wikipedia / Wikimedia Commons 搜尋真實中國歷史文物、古畫、遺址或建築
    - key_label: 8~14 個中文字的螢幕重點標籤（繁體中文）
 
 JSON 格式範例：
 {{
   "episode": {next_ep_num},
-  "year_label": "公元前 509 年",
-  "year_short": "509 BC",
-  "era": "古典時代 · 羅馬共和國",
-  "region": "歐洲 · 義大利",
-  "title": "【世界史{next_ep_num:02d}】公元前509年：... #Shorts",
+  "series_name": "中華五千年",
+  "series_episode": {next_series_ep},
+  "year_label": "公元前 256 年",
+  "year_short": "256 BC",
+  "era": "戰國奇蹟 · 都江堰",
+  "region": "中國 · 四川",
+  "title": "【中華五千年{next_series_ep:02d}】公元前256年：李冰修都江堰，為何兩千年不倒？ #Shorts",
   "description_extra": "一句話歷史背景說明（繁體中文）。",
-  "tags": ["世界歷史", "歷史科普", "公元前", "Shorts"],
+  "tags": ["中華五千年", "中國歷史", "歷史科普", "Shorts"],
   "scenes": [
     {{
       "narration": "...",
-      "visual_query": "Roman Senate ancient marble relief",
+      "visual_query": "Dujiangyan irrigation system Sichuan China",
       "key_label": "..."
     }}
   ]

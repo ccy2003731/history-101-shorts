@@ -46,7 +46,7 @@ jobs:
           TTS_VOICE_FEMALE: ${{ vars.TTS_VOICE_FEMALE || 'zh-CN-XiaoxiaoNeural' }}
           TTS_VOICE_MALE: ${{ vars.TTS_VOICE_MALE || 'zh-CN-YunjianNeural' }}
           MUSIC_VOLUME: ${{ vars.MUSIC_VOLUME || '0.24' }}
-          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

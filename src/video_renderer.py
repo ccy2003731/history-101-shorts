@@ -84,8 +84,10 @@ def _create_scene_overlay_png(
         fill = gold if idx <= scene_idx else (255, 255, 255, 70)
         draw.rounded_rectangle([x1, bar_y, x2, bar_y + 8], radius=4, fill=fill)
 
-    # Episode pill badge (top-left)
-    ep_text = f"History 101 · 世界史 第 {int(episode['episode']):02d} 集"
+    # Episode pill badge (top-left) — automatically adapts to Series 1 (世界史) or Series 2 (中華五千年)
+    series_name = episode.get("series_name", "世界史")
+    series_ep = int(episode.get("series_episode", episode["episode"]))
+    ep_text = f"History 101 · {series_name} 第 {series_ep:02d} 集"
     ep_bbox = draw.textbbox((0, 0), ep_text, font=ep_font)
     ep_w = ep_bbox[2] - ep_bbox[0]
     ep_h = ep_bbox[3] - ep_bbox[1]

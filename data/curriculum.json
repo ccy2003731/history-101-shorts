@@ -659,10 +659,713 @@
         "key_label": "地出 · 共同的家園"
       },
       {
-        "narration": "歷史還在繼續！訂閱我，接下來帶你解鎖更多公元前到現代的精彩歷史細節！",
+        "narration": "世界史第一季圓滿完結！下一集我們開啟全新系列——帶你縱覽中華五千年歷史！",
         "visual_query": "Earth from space Apollo 17 Blue Marble",
-        "key_label": "訂閱頻道 · 每天學點世界史"
+        "key_label": "下季預告 · 中華五千年歷史！"
+      }
+    ]
+  },
+  {
+    "episode": 19,
+    "series_name": "中華五千年",
+    "series_episode": 1,
+    "year_label": "約公元前 2700 年",
+    "year_short": "2700 BC",
+    "era": "華夏文明起源 · 炎黃時代",
+    "region": "中國 · 黃河與長江",
+    "title": "【中華五千年01】為什麼中國人自稱「炎黃子孫」？五千年文明從這裡開始！ #Shorts",
+    "description_extra": "中華五千年全新系列第1集：從炎帝黃帝部落聯盟、良渚玉琮到大禹治水，探尋華夏文明的起點。",
+    "tags": ["中華五千年", "中國歷史", "炎黃子孫", "良渚文化", "歷史科普", "Shorts"],
+    "scenes": [
+      {
+        "narration": "全新系列《中華五千年》正式開啟！五千年前，華夏大地上發生了什麼大事？",
+        "visual_query": "Yellow River China landscape Hukou",
+        "key_label": "中華五千年 · 第 01 集"
+      },
+      {
+        "narration": "在黃河流域，炎帝與黃帝兩大部落融合聯盟，擊敗蚩尤，奠定了華夏民族的根基。",
+        "visual_query": "Yellow Emperor Huangdi portrait",
+        "key_label": "炎黃部落聯盟"
+      },
+      {
+        "narration": "幾乎同一時期，長江下游的良渚古城已建起宏偉水利工程，雕出精美絕倫的玉琮。",
+        "visual_query": "Liangzhu jade cong museum China",
+        "key_label": "五千年前良渚古城"
+      },
+      {
+        "narration": "後來洪水滔天，大禹改堵為疏，十三年間三過家門而不入，終於平息水患。",
+        "visual_query": "Yu the Great portrait painting",
+        "key_label": "大禹治水 · 九州初定"
+      },
+      {
+        "narration": "治水凝聚了各部落的向心力，中華第一個王朝即將登場！訂閱追更下一集夏朝！",
+        "visual_query": "Ancient Chinese jade dragon artifact",
+        "key_label": "下一集：中國第一個王朝夏朝"
+      }
+    ]
+  },
+  {
+    "episode": 20,
+    "series_name": "中華五千年",
+    "series_episode": 2,
+    "year_label": "公元前 2070 年",
+    "year_short": "2070 BC",
+    "era": "青銅曙光 · 夏朝",
+    "region": "中國 · 中原二里頭",
+    "title": "【中華五千年02】公元前2070年：夏朝真的存在嗎？二里頭遺址藏著驚人真相！ #Shorts",
+    "description_extra": "公元前2070年夏朝建立，開創「家天下」世襲制，二里頭遺址的綠松石龍形器與青銅爵震撼考古界。",
+    "tags": ["中華五千年", "夏朝", "二里頭", "中國歷史", "考古", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元前2070年，中國歷史上第一個王朝「夏朝」誕生，但曾長期被西方懷疑只是傳說！",
+        "visual_query": "Erlitou bronze jue wine vessel",
+        "key_label": "公元前 2070 年 · 夏朝建立"
+      },
+      {
+        "narration": "大禹去世後，兒子啟繼承王位，「禪讓制」變成「世襲制」，從此開啟「家天下」。",
+        "visual_query": "Ancient Chinese bronze tripod ding",
+        "key_label": "從禪讓制到世襲制"
+      },
+      {
+        "narration": "直到河南二里頭遺址出土，考古學家發現了中國最早的大型宮殿建築群與中軸線布局。",
+        "visual_query": "Erlitou archaeological site Henan China",
+        "key_label": "二里頭遺址 · 華夏第一王都"
+      },
+      {
+        "narration": "遺址裡還挖出兩千多片綠松石拼成的巨龍，以及最早的青銅禮器群，工藝超乎想像！",
+        "visual_query": "Chinese ancient turquoise bronze plaque",
+        "key_label": "青銅禮樂文明起源"
+      },
+      {
+        "narration": "四百七十年後夏桀暴虐亡國，商朝強勢崛起。你相信二里頭就是夏朝王都嗎？",
+        "visual_query": "Ancient Chinese pottery vessel Neolithic",
+        "key_label": "留言區說出你的看法"
+      }
+    ]
+  },
+  {
+    "episode": 21,
+    "series_name": "中華五千年",
+    "series_episode": 3,
+    "year_label": "公元前 1600 年",
+    "year_short": "1600 BC",
+    "era": "甲骨青銅 · 商朝",
+    "region": "中國 · 安陽殷墟",
+    "title": "【中華五千年03】公元前1600年：一片龜甲震驚世界！商朝甲骨文如何改寫歷史？ #Shorts",
+    "description_extra": "商朝留下十多萬片甲骨文與司母戊鼎等絕世青銅器，是中華有文字記載的信史起點。",
+    "tags": ["中華五千年", "商朝", "甲骨文", "殷墟", "青銅器", "Shorts"],
+    "scenes": [
+      {
+        "narration": "一百多年前，清朝學者生病抓中藥，竟在藥材「龍骨」上發現了三千年前的神秘文字！",
+        "visual_query": "Shang dynasty oracle bone script",
+        "key_label": "公元前 1600 年 · 商朝甲骨文"
+      },
+      {
+        "narration": "這就是商朝刻在龜甲獸骨上的甲骨文，記錄了當時的戰爭、祭祀、日食與天氣占卜。",
+        "visual_query": "Oracle bone tortoise plastron inscription",
+        "key_label": "漢字最早的成熟系統"
+      },
+      {
+        "narration": "商朝的青銅鑄造更是登峰造極，重達八百三十二公斤的后母戊鼎至今令人嘆為觀止！",
+        "visual_query": "Houmuwu ding bronze vessel museum",
+        "key_label": "國之重器 · 后母戊鼎"
+      },
+      {
+        "narration": "商朝還出現了中國歷史上第一位有記載的女將軍婦好，曾率領一萬三千大軍南征北戰。",
+        "visual_query": "Tomb of Fu Hao bronze owl",
+        "key_label": "巾幗戰神 · 婦好"
+      },
+      {
+        "narration": "因為甲骨文與漢字一脈相承，我們今天仍能讀懂三千年前祖先的日記！下集看春秋戰國！",
+        "visual_query": "Yinxu Anyang Shang dynasty ruins",
+        "key_label": "下一集：百家爭鳴的春秋戰國"
+      }
+    ]
+  },
+  {
+    "episode": 22,
+    "series_name": "中華五千年",
+    "series_episode": 4,
+    "year_label": "公元前 770 年",
+    "year_short": "770 BC",
+    "era": "思想黃金時代 · 春秋戰國",
+    "region": "中國 · 諸侯列國",
+    "title": "【中華五千年04】公元前770年：打仗打五百年，為何反而誕生最強「百家爭鳴」？ #Shorts",
+    "description_extra": "春秋戰國雖戰火連天，卻誕生了孔子、老子、墨子、韓非子與孫子，奠定中華文化思想靈魂。",
+    "tags": ["中華五千年", "春秋戰國", "百家爭鳴", "孔子", "老子", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元前770年，周王室衰落，中國進入長達五百五十年的大分裂時代——春秋戰國！",
+        "visual_query": "Warring States period bronze sword China",
+        "key_label": "公元前 770 年 · 春秋戰國"
+      },
+      {
+        "narration": "列國爭霸、戰火不斷，但各國君主求賢若渴，竟意外催生出中華思想史最高峰！",
+        "visual_query": "Confucius portrait Tang painting",
+        "key_label": "儒家 · 孔子仁愛禮義"
+      },
+      {
+        "narration": "孔子周遊列國講「仁義禮智信」，老子寫下五千言《道德經》闡述「道法自然」。",
+        "visual_query": "Laozi riding ox painting",
+        "key_label": "道家 · 老子道法自然"
+      },
+      {
+        "narration": "還有墨子倡導兼愛非攻，韓非子創立嚴密法家，孫武寫出流傳全球的《孫子兵法》！",
+        "visual_query": "Sun Tzu Art of War bamboo slips",
+        "key_label": "《孫子兵法》震撼全球"
+      },
+      {
+        "narration": "戰亂最終由秦國一統終結，但百家爭鳴的思想光芒照耀了中華兩千年。你最欣賞哪一家？",
+        "visual_query": "Dujiangyan irrigation system Sichuan China",
+        "key_label": "留言區選出你最愛的學派"
+      }
+    ]
+  },
+  {
+    "episode": 23,
+    "series_name": "中華五千年",
+    "series_episode": 5,
+    "year_label": "公元前 202 年",
+    "year_short": "202 BC",
+    "era": "大漢雄風 · 漢朝",
+    "region": "中國 · 長安與西域",
+    "title": "【中華五千年05】公元前202年：犯強漢者雖遠必誅！大漢如何定義「漢族」與絲路？ #Shorts",
+    "description_extra": "漢朝延續四百餘年，衛青霍去病北擊匈奴，張騫出使西域打通絲綢之路，凝聚漢民族認同。",
+    "tags": ["中華五千年", "漢朝", "漢武帝", "張騫", "絲綢之路", "Shorts"],
+    "scenes": [
+      {
+        "narration": "為什麼我們說漢語、寫漢字、自稱漢族？答案全藏在延續四百年的大漢王朝！",
+        "visual_query": "Flying Horse of Gansu Han dynasty bronze",
+        "key_label": "公元前 202 年 · 漢朝建立"
+      },
+      {
+        "narration": "劉邦在楚漢相爭中擊敗項羽建立漢朝，經文景之治休養生息，國力迅速強盛。",
+        "visual_query": "Emperor Wu of Han painting",
+        "key_label": "漢武大帝 · 盛世雄風"
+      },
+      {
+        "narration": "漢武帝時期，名將衛青、霍去病率騎兵千里奔襲匈奴，打通河西走廊。",
+        "visual_query": "Han dynasty terracotta cavalry",
+        "key_label": "衛青霍去病 · 封狼居胥"
+      },
+      {
+        "narration": "同時，使者張騫歷經十三年艱險出使西域，鑿空開闢出舉世聞名的「絲綢之路」！",
+        "visual_query": "Zhang Qian Dunhuang Mogao mural",
+        "key_label": "張騫鑿空西域"
+      },
+      {
+        "narration": "葡萄、核桃、胡蘿蔔傳入中原，中國絲綢走向羅馬。下一集，走進熱血沸騰的三國時代！",
+        "visual_query": "Silk Road Gansu Hexi Corridor",
+        "key_label": "下一集：赤壁之戰與三國鼎立"
+      }
+    ]
+  },
+  {
+    "episode": 24,
+    "series_name": "中華五千年",
+    "series_episode": 6,
+    "year_label": "公元 208 年",
+    "year_short": "208 AD",
+    "era": "英雄亂世 · 三國時代",
+    "region": "中國 · 長江赤壁",
+    "title": "【中華五千年06】公元208年：赤壁一把大火！曹操數十萬大軍為何一夜慘敗？ #Shorts",
+    "description_extra": "公元208年赤壁之戰，孫劉聯軍以火攻大破曹操水師，奠定魏蜀吳三國鼎立格局。",
+    "tags": ["中華五千年", "三國", "赤壁之戰", "曹操", "諸葛亮", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元208年冬天，長江赤壁江面火光沖天，一場經典戰役徹底改寫中國版圖！",
+        "visual_query": "Battle of Red Cliffs painting Chinese",
+        "key_label": "公元 208 年 · 赤壁之戰"
+      },
+      {
+        "narration": "統一北方的曹操號稱率八十萬大軍南下，志在一舉吞併東吳孫權與劉備。",
+        "visual_query": "Cao Cao portrait Ming painting",
+        "key_label": "曹操大軍壓境"
+      },
+      {
+        "narration": "危急關頭，諸葛亮促成孫劉聯盟，東吳名將周瑜看準曹軍不習水戰、船艦相連的弱點。",
+        "visual_query": "Zhuge Liang portrait painting",
+        "key_label": "孫劉聯軍 · 周瑜巧計"
+      },
+      {
+        "narration": "老將黃蓋詐降，趁東南風起將滿載油脂乾柴的戰船衝入曹營，漫天大火燒毀連船！",
+        "visual_query": "Yangtze River Three Gorges historic",
+        "key_label": "火燒連營 · 以少勝多"
+      },
+      {
+        "narration": "曹操狼狽北撤，魏蜀吳三國鼎立正式形成。三國英雄裡，你最佩服誰？",
+        "visual_query": "Wuhou Shrine Chengdu Three Kingdoms",
+        "key_label": "留言區寫下你最愛的三國人物"
+      }
+    ]
+  },
+  {
+    "episode": 25,
+    "series_name": "中華五千年",
+    "series_episode": 7,
+    "year_label": "公元 589 年",
+    "year_short": "589 AD",
+    "era": "南北統一 · 隋朝",
+    "region": "中國 · 大運河",
+    "title": "【中華五千年07】公元589年：隋朝僅存38年，為何兩項神作影響中國一千年？ #Shorts",
+    "description_extra": "隋朝結束長達三百年的南北分裂，開鑿京杭大運河並創立科舉制，為盛唐鋪平道路。",
+    "tags": ["中華五千年", "隋朝", "京杭大運河", "科舉制", "中國歷史", "Shorts"],
+    "scenes": [
+      {
+        "narration": "一個只存在三十八年的短命王朝，卻留下兩項改變中國一千三百年的超級工程！",
+        "visual_query": "Grand Canal China ancient bridge",
+        "key_label": "公元 589 年 · 隋朝大統一"
+      },
+      {
+        "narration": "公元589年，隋文帝楊堅結束了長達近三百年的魏晉南北朝戰亂，重歸大一統。",
+        "visual_query": "Emperor Wen of Sui Yan Liben painting",
+        "key_label": "結束三百年南北分裂"
+      },
+      {
+        "narration": "隋朝創立「科舉制」，打破世家門閥壟斷，讓寒門讀書人憑真才實學就能當官！",
+        "visual_query": "Imperial examination China ancient painting",
+        "key_label": "科舉制 · 寒門逆襲通道"
+      },
+      {
+        "narration": "隨後隋煬帝動員百萬民工開鑿大運河，連通海河、黃河、淮河與長江五大水系。",
+        "visual_query": "Grand Canal Suzhou China historic",
+        "key_label": "貫通南北的大運河"
+      },
+      {
+        "narration": "雖然過度勞民導致隋朝速亡，但大運河與科舉制直接托起了千古盛唐！",
+        "visual_query": "Zhaozhou Bridge Sui dynasty Hebei",
+        "key_label": "下一集：千古一帝唐太宗！"
+      }
+    ]
+  },
+  {
+    "episode": 26,
+    "series_name": "中華五千年",
+    "series_episode": 8,
+    "year_label": "公元 626 年",
+    "year_short": "626 AD",
+    "era": "千古盛世 · 貞觀之治",
+    "region": "中國 · 長安",
+    "title": "【中華五千年08】公元626年：從玄武門之變到貞觀之治，唐太宗如何締造盛唐？ #Shorts",
+    "description_extra": "公元626年李世民登基為唐太宗，虛心納諫、輕徭薄賦、兼容並包，開創大唐黃金時代。",
+    "tags": ["中華五千年", "唐太宗", "貞觀之治", "唐朝", "歷史科普", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元626年長安玄武門一場血戰後，二十八歲的李世民登上帝位，成為唐太宗！",
+        "visual_query": "Emperor Taizong of Tang portrait",
+        "key_label": "公元 626 年 · 唐太宗登基"
+      },
+      {
+        "narration": "他名言「水能載舟，亦能覆舟」，重用敢當面頂撞自己的名臣魏徵，廣開言路。",
+        "visual_query": "Buniantu Emperor Taizong Yan Liben",
+        "key_label": "虛心納諫 · 貞觀之治"
+      },
+      {
+        "narration": "對內輕徭薄賦，社會富足到史書記載「路不拾遺，夜不閉戶」，百姓安居樂業。",
+        "visual_query": "Tang dynasty mural tomb painting",
+        "key_label": "民族共尊「天可汗」"
+      },
+      {
+        "narration": "對外大唐胸懷萬里，文成公主入藏和親，日本遣唐使絡繹不絕，玄奘西行取經。",
+        "visual_query": "Giant Wild Goose Pagoda Xi'an",
+        "key_label": "開放包容的世界帝國"
+      },
+      {
+        "narration": "唐太宗為後來李白、杜甫的開元盛世打下根基。下一集，走進繁華絕代的大宋！",
+        "visual_query": "Tang dynasty golden bowl artifact",
+        "key_label": "下一集：科技巔峰大宋王朝"
+      }
+    ]
+  },
+  {
+    "episode": 27,
+    "series_name": "中華五千年",
+    "series_episode": 9,
+    "year_label": "公元 960 年",
+    "year_short": "960 AD",
+    "era": "商業與科技巔峰 · 宋朝",
+    "region": "中國 · 汴京與臨安",
+    "title": "【中華五千年09】公元960年：夜市開到天亮！宋朝為何是古代最富裕的科技帝國？ #Shorts",
+    "description_extra": "宋朝誕生了活字印刷術、指南針航海、火藥武器與世界最早紙幣「交子」，商業與藝術冠絕當時全球。",
+    "tags": ["中華五千年", "宋朝", "清明上河圖", "交子", "四大發明", "Shorts"],
+    "scenes": [
+      {
+        "narration": "如果穿越回古代，哪個朝代生活最舒服？無數歷史學家會毫不猶豫選——宋朝！",
+        "visual_query": "Along the River During the Qingming Festival",
+        "key_label": "公元 960 年 · 清明上河圖"
+      },
+      {
+        "narration": "宋朝打破千年宵禁制度，開封與杭州夜市燈火通明，茶坊、酒樓、瓦舍熱鬧非凡。",
+        "visual_query": "Song dynasty painting Hangzhou landscape",
+        "key_label": "取消宵禁 · 繁華夜市"
+      },
+      {
+        "narration": "因為商業太發達，四川商人印出了人類歷史上第一種紙幣——「交子」！",
+        "visual_query": "Jiaozi Song dynasty paper money",
+        "key_label": "世界最早紙幣「交子」"
+      },
+      {
+        "narration": "科技更是爆發：畢昇發明活字印刷，指南針裝上遠洋商船，四大發明有三項在宋朝成熟！",
+        "visual_query": "Song dynasty porcelain Ru ware museum",
+        "key_label": "活字印刷 · 指南針航海"
+      },
+      {
+        "narration": "雖然宋朝軍事積弱，但文化經濟光芒萬丈，宋詞與瓷器美到極致！下集看元朝！",
+        "visual_query": "Su Shi calligraphy Song dynasty",
+        "key_label": "下一集：馬可波羅筆下的元大都"
+      }
+    ]
+  },
+  {
+    "episode": 28,
+    "series_name": "中華五千年",
+    "series_episode": 10,
+    "year_label": "公元 1271 年",
+    "year_short": "1271 AD",
+    "era": "疆域遼闊 · 元朝",
+    "region": "中國 · 大都（北京）",
+    "title": "【中華五千年10】公元1271年：忽必烈定都北京，元朝行省制如何沿用至今？ #Shorts",
+    "description_extra": "公元1271年忽必烈建立元朝定都大都，首創行省制奠定現代中國省份格局，中外交流空前繁盛。",
+    "tags": ["中華五千年", "元朝", "忽必烈", "行省制", "馬可波羅", "Shorts"],
+    "scenes": [
+      {
+        "narration": "你知道中國現在的「省」——廣東省、江蘇省、四川省，是哪個朝代發明的嗎？",
+        "visual_query": "Kublai Khan portrait Taipei palace museum",
+        "key_label": "公元 1271 年 · 忽必烈建元"
+      },
+      {
+        "narration": "公元1271年，成吉思汗之孫忽必烈取《易經》「大哉乾元」定國號為元，建都大都。",
+        "visual_query": "Yuan dynasty blue and white porcelain vase",
+        "key_label": "大都 · 現代北京雛形"
+      },
+      {
+        "narration": "為了管理空前遼闊的疆域，元朝創立「行中書省」，簡稱「行省」，一直沿用到今天！",
+        "visual_query": "Yuan dynasty China map provinces",
+        "key_label": "行省制沿用七百年"
+      },
+      {
+        "narration": "同時，元朝青花瓷驚豔世界，泉州港萬商雲集，馬可波羅的遊記讓整個歐洲為之瘋狂！",
+        "visual_query": "Quanzhou ancient maritime museum China",
+        "key_label": "青花瓷與東方第一大港"
+      },
+      {
+        "narration": "元曲關漢卿也在此時大放異彩。不到百年後，紅巾軍起義推翻元朝，大明即將登場！",
+        "visual_query": "Kublai Khan hunting painting Liu Guandao",
+        "key_label": "下一集：鄭和七下西洋！"
+      }
+    ]
+  },
+  {
+    "episode": 29,
+    "series_name": "中華五千年",
+    "series_episode": 11,
+    "year_label": "公元 1405 年",
+    "year_short": "1405 AD",
+    "era": "大明航海奇蹟 · 鄭和下西洋",
+    "region": "中國 → 南洋與印度洋",
+    "title": "【中華五千年11】公元1405年：鄭和寶船有多大？比哥倫布早87年震撼印度洋！ #Shorts",
+    "description_extra": "明成祖永樂年間，鄭和率領兩萬七千人龐大艦隊七下西洋，遍訪麻六甲、印度與東非。",
+    "tags": ["中華五千年", "鄭和下西洋", "明朝", "麻六甲", "大航海", "Shorts"],
+    "scenes": [
+      {
+        "narration": "比哥倫布早八十七年，一支遮天蔽日的超級艦隊從南京揚帆，震撼整個印度洋！",
+        "visual_query": "Zheng He treasure ship model museum",
+        "key_label": "公元 1405 年 · 鄭和下西洋"
+      },
+      {
+        "narration": "明成祖朱棣派鄭和七次遠航，船隊多達兩百多艘戰船與巨型寶船，隨行兩萬七千人！",
+        "visual_query": "Zheng He statue Melaka Malaysia",
+        "key_label": "兩萬七千人超級艦隊"
+      },
+      {
+        "narration": "艦隊多次停靠南洋麻六甲、爪哇、錫蘭，一路航行至阿拉伯半島與東非索馬利亞。",
+        "visual_query": "Zheng He voyage map Indian Ocean",
+        "key_label": "足跡遍及三十餘國"
+      },
+      {
+        "narration": "不同於後來歐洲的殖民掠奪，鄭和帶去絲綢、瓷器與茶葉和平貿易，甚至帶回長頸鹿！",
+        "visual_query": "Ming dynasty giraffe painting Shen Du",
+        "key_label": "麒麟（長頸鹿）獻瑞"
+      },
+      {
+        "narration": "可惜後來明朝海禁停止遠航，錯失大航海先機。下一集，走進六百歲的紫禁城！",
+        "visual_query": "Ming dynasty blue white porcelain plate",
+        "key_label": "下一集：紫禁城落成奇蹟"
+      }
+    ]
+  },
+  {
+    "episode": 30,
+    "series_name": "中華五千年",
+    "series_episode": 12,
+    "year_label": "公元 1420 年",
+    "year_short": "1420 AD",
+    "era": "大明建築奇蹟 · 紫禁城",
+    "region": "中國 · 北京故宮",
+    "title": "【中華五千年12】公元1420年：不用一根鐵釘！故宮紫禁城為何扛住兩百多次地震？ #Shorts",
+    "description_extra": "公元1420年明朝紫禁城建成，運用榫卯結構與精密排水系統，六百年巋然不動。",
+    "tags": ["中華五千年", "故宮", "紫禁城", "明朝", "榫卯建築", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元1420年，世界現存規模最大的木結構宮殿群在北京落成——這就是紫禁城！",
+        "visual_query": "Forbidden City Beijing aerial view",
+        "key_label": "公元 1420 年 · 紫禁城建成"
+      },
+      {
+        "narration": "明成祖遷都北京，動員百萬工匠歷時十四年，建起九千多間金碧輝煌的宮殿。",
+        "visual_query": "Hall of Supreme Harmony Forbidden City",
+        "key_label": "太和殿 · 皇家建築巔峰"
+      },
+      {
+        "narration": "最神奇的是整座故宮核心木構幾乎不用鐵釘，全靠「榫卯」與「斗拱」互相咬合！",
+        "visual_query": "Dougong Chinese traditional architecture bracket",
+        "key_label": "榫卯斗拱 · 千年抗震"
+      },
+      {
+        "narration": "六百年來北京經歷兩百多次地震與暴雨，故宮卻巋然不動，九龍吐水排水系統至今運作！",
+        "visual_query": "Forbidden City dragon marble waterspout",
+        "key_label": "千龍吐水 · 絕妙排水"
+      },
+      {
+        "narration": "這座紅牆黃瓦的宮殿見證了明清二十四位皇帝。下一集，來看康乾盛世！",
+        "visual_query": "Forbidden City sunset corner tower Beijing",
+        "key_label": "下一集：清朝康乾盛世"
+      }
+    ]
+  },
+  {
+    "episode": 31,
+    "series_name": "中華五千年",
+    "series_episode": 13,
+    "year_label": "公元 1661 年",
+    "year_short": "1661 AD",
+    "era": "帝制餘暉 · 康乾盛世",
+    "region": "中國 · 清朝",
+    "title": "【中華五千年13】公元1661年：康熙雍正乾隆三代盛世，為何暗藏落後危機？ #Shorts",
+    "description_extra": "清朝康熙、雍正、乾隆三朝歷時一百三十餘年，疆域空前穩固，但也因閉關鎖國錯失工業革命。",
+    "tags": ["中華五千年", "清朝", "康乾盛世", "康熙", "歷史科普", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元1661年，年僅八歲的玄燁登基為康熙皇帝，拉開清朝一百三十年盛世序幕！",
+        "visual_query": "Kangxi Emperor portrait Forbidden City",
+        "key_label": "公元 1661 年 · 康熙登基"
+      },
+      {
+        "narration": "康熙平定三藩、收復台灣、雅克薩抗俄；雍正整頓吏治；乾隆編修巨著《四庫全書》。",
+        "visual_query": "Qianlong Emperor ceremonial armor painting",
+        "key_label": "康熙 · 雍正 · 乾隆三朝"
+      },
+      {
+        "narration": "當時清朝人口突破三億，經濟總量一度占全球三分之一，奠定了現代中國基本版圖。",
+        "visual_query": "Summer Palace Beijing Kunming Lake",
+        "key_label": "傳統農耕帝國的巔峰"
+      },
+      {
+        "narration": "然而同一時期歐洲正引爆工業革命，清廷卻實行閉關鎖國，只留廣州一口通商。",
+        "visual_query": "Thirteen Factories Canton painting",
+        "key_label": "閉關鎖國的隱患"
+      },
+      {
+        "narration": "當乾隆婉拒英國馬戛爾尼使團通商時，一場巨大風暴已在海面上醞釀！下集見！",
+        "visual_query": "Macartney Embassy Qianlong painting",
+        "key_label": "下一集：1840年鴉片戰爭"
+      }
+    ]
+  },
+  {
+    "episode": 32,
+    "series_name": "中華五千年",
+    "series_episode": 14,
+    "year_label": "公元 1840 年",
+    "year_short": "1840 AD",
+    "era": "近代劇變 · 鴉片戰爭",
+    "region": "中國 · 廣東與長江",
+    "title": "【中華五千年14】公元1840年：虎門銷煙與鴉片戰爭，如何敲響千年古國的警鐘？ #Shorts",
+    "description_extra": "1839年林則徐虎門銷煙，1840年第一次鴉片戰爭爆發，成為中國近代史的轉折起點。",
+    "tags": ["中華五千年", "鴉片戰爭", "林則徐", "近代史", "歷史科普", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元1840年，英國蒸汽鐵甲艦駛入珠江口，五千年中華古國迎來最劇烈的撞擊！",
+        "visual_query": "First Opium War Nemesis steamship painting",
+        "key_label": "公元 1840 年 · 鴉片戰爭"
+      },
+      {
+        "narration": "此前英國為扭轉貿易逆差大量走私鴉片，欽差大臣林則徐憤然在虎門銷毀兩萬箱鴉片！",
+        "visual_query": "Lin Zexu portrait historic China",
+        "key_label": "林則徐虎門銷煙"
+      },
+      {
+        "narration": "英國藉機發動戰爭，清軍手持大刀長矛與舊式火砲，慘敗於現代化的堅船利砲之下。",
+        "visual_query": "Treaty of Nanking 1842 painting",
+        "key_label": "《南京條約》 · 國門洞開"
+      },
+      {
+        "narration": "被迫簽訂《南京條約》割讓香港島並開放通商口岸，中國開始陷入半殖民地深淵。",
+        "visual_query": "Late Qing dynasty Shanghai Bund historic",
+        "key_label": "師夷長技以自強"
+      },
+      {
+        "narration": "屈辱激發了幾代人的覺醒——從洋務運動到維新變法，救亡圖存的浪潮勢不可擋！",
+        "visual_query": "Beiyang Fleet Qing dynasty warship",
+        "key_label": "下一集：1911年辛亥革命！"
+      }
+    ]
+  },
+  {
+    "episode": 33,
+    "series_name": "中華五千年",
+    "series_episode": 15,
+    "year_label": "公元 1911 年",
+    "year_short": "1911 AD",
+    "era": "走向共和 · 辛亥革命",
+    "region": "中國 · 武昌與南京",
+    "title": "【中華五千年15】公元1911年：武昌一聲槍響！如何終結中國兩千多年皇帝制度？ #Shorts",
+    "description_extra": "1911年武昌起義引爆辛亥革命，推翻清朝統治，終結秦始皇以來延續兩千餘年的君主專制。",
+    "tags": ["中華五千年", "辛亥革命", "孫中山", "武昌起義", "近代史", "Shorts"],
+    "scenes": [
+      {
+        "narration": "公元1911年10月10日深夜，湖北武昌一聲槍響，徹底終結了中國兩千年帝制！",
+        "visual_query": "Wuchang Uprising 1911 historic photo",
+        "key_label": "公元 1911 年 · 武昌起義"
+      },
+      {
+        "narration": "此前孫中山等革命志士歷經十次起義失敗，民主共和的理念卻已深入人心。",
+        "visual_query": "Sun Yat-sen portrait historic",
+        "key_label": "孫中山 · 民主共和理念"
+      },
+      {
+        "narration": "武昌起義成功後，全國十幾個省份短短兩個月內紛紛宣布脫離清廷獨立。",
+        "visual_query": "Republic of China 1912 Nanjing historic",
+        "key_label": "全國響應 · 帝制崩塌"
+      },
+      {
+        "narration": "1912年初民國成立，清朝末代皇帝溥儀宣布退位，從秦始皇開始的皇權時代落幕！",
+        "visual_query": "Puyi Last Emperor historic photo",
+        "key_label": "兩千年封建帝制結束"
+      },
+      {
+        "narration": "雖然隨後經歷軍閥混戰與抗日烽火，但中華民族走向現代國家的步伐已不可逆轉！",
+        "visual_query": "Sun Yat-sen Mausoleum Nanjing",
+        "key_label": "下一集：1949年現代崛起之路"
+      }
+    ]
+  },
+  {
+    "episode": 34,
+    "series_name": "中華五千年",
+    "series_episode": 16,
+    "year_label": "公元 1949 年",
+    "year_short": "1949 AD",
+    "era": "自立自強 · 現代起點",
+    "region": "中國 · 北京",
+    "title": "【中華五千年16】公元1949年：從一窮二白到「兩彈一星」，這代科學家有多拼？ #Shorts",
+    "description_extra": "1949年後中國開啟現代工業化與掃盲教育，錢學森、鄧稼先等科學家在艱苦條件下突破兩彈一星。",
+    "tags": ["中華五千年", "現代史", "兩彈一星", "錢學森", "歷史科普", "Shorts"],
+    "scenes": [
+      {
+        "narration": "歷經百年戰火後，公元1949年的中國百廢待興，全國文盲率竟高達百分之八十！",
+        "visual_query": "Tiananmen Beijing historic architecture",
+        "key_label": "公元 1949 年 · 百廢待興"
+      },
+      {
+        "narration": "在極其艱苦的年代，全民展開大規模掃盲教育，並一步步建立起完整重工業體系。",
+        "visual_query": "Qian Xuesen scientist historic photo",
+        "key_label": "錢學森等科學家歸國"
+      },
+      {
+        "narration": "大漠戈壁裡，科學家們用算盤驗算數據，克服重重封鎖，於1964年引爆首顆原子彈。",
+        "visual_query": "Dong Fang Hong 1 satellite China",
+        "key_label": "1970 年 · 東方紅一號升空"
+      },
+      {
+        "narration": "1970年，「東方紅一號」衛星成功升空，中國成為世界第五個獨立發射衛星的國家！",
+        "visual_query": "Long March rocket launch China",
+        "key_label": "兩彈一星 · 科技奠基"
+      },
+      {
+        "narration": "這一代人打下了工業與教育地基。下一集：1978年改變數億人命運的改革開放！",
+        "visual_query": "Nanjing Yangtze River Bridge historic",
+        "key_label": "下一集：1978年改革開放！"
+      }
+    ]
+  },
+  {
+    "episode": 35,
+    "series_name": "中華五千年",
+    "series_episode": 17,
+    "year_label": "公元 1978 年",
+    "year_short": "1978 AD",
+    "era": "經濟奇蹟 · 改革開放",
+    "region": "中國 · 深圳與沿海",
+    "title": "【中華五千年17】公元1978年：小漁村變身超級大都！改革開放如何創造經濟奇蹟？ #Shorts",
+    "description_extra": "1978年啟動改革開放與設立深圳等經濟特區，四十餘年間使數億人脫貧並躍升世界製造與科技重鎮。",
+    "tags": ["中華五千年", "改革開放", "深圳", "經濟奇蹟", "歷史科普", "Shorts"],
+    "scenes": [
+      {
+        "narration": "四十多年前，深圳還只是人口三萬的邊陲小鎮，如今卻成為全球科技創新之都！",
+        "visual_query": "Shenzhen skyline night modern China",
+        "key_label": "公元 1978 年 · 改革開放"
+      },
+      {
+        "narration": "公元1978年，中國啟動改革開放，農村推行家庭聯產承包，沿海設立四大經濟特區。",
+        "visual_query": "Shanghai Pudong Lujiazui skyline",
+        "key_label": "經濟特區 · 擁抱世界"
+      },
+      {
+        "narration": "外資、技術與民營企業如雨後春筍湧現，2001年加入世貿組織後更成為「世界工廠」。",
+        "visual_query": "Shanghai Port container terminal China",
+        "key_label": "躍升全球貿易樞紐"
+      },
+      {
+        "narration": "四十多年間，超過八億人擺脫貧困，高鐵里程突破四萬公里，徹底改寫現代面貌！",
+        "visual_query": "Fuxing high speed train China",
+        "key_label": "高鐵與基建奇蹟"
+      },
+      {
+        "narration": "從絲綢之路到現代全球貿易，中華文明再次站上世界舞台中央！下集看大結局！",
+        "visual_query": "Hong Kong Zhuhai Macau Bridge",
+        "key_label": "下一集：中華五千年最終章！"
+      }
+    ]
+  },
+  {
+    "episode": 36,
+    "series_name": "中華五千年",
+    "series_episode": 18,
+    "year_label": "五千年文明史",
+    "year_short": "5000 Years",
+    "era": "文明長河 · 古今跨越",
+    "region": "中國 → 浩瀚星海",
+    "title": "【中華五千年18】從甲骨文到天宮太空站！為何四大古文明唯獨中華從未中斷？ #Shorts",
+    "description_extra": "從良渚玉琮、甲骨文到天宮太空站，回顧中華五千年文明歷經分合卻始終延續至今的密碼。",
+    "tags": ["中華五千年", "中國歷史", "天宮太空站", "漢字", "文明傳承", "Shorts"],
+    "scenes": [
+      {
+        "narration": "古巴比倫、古埃及、古印度都曾中斷文字與傳承，為何中華文明五千年始終延續？",
+        "visual_query": "Great Wall of China sunrise mountains",
+        "key_label": "五千年未曾中斷的文明"
+      },
+      {
+        "narration": "第一密碼是「漢字」：從三千年前甲骨文到今天的繁體字，書同文凝聚了億萬心靈！",
+        "visual_query": "Chinese calligraphy brush ink art",
+        "key_label": "漢字 · 跨越千年的紐帶"
+      },
+      {
+        "narration": "第二密碼是「包容與韌性」：無論經歷多少戰亂分裂，大一統與和平始終是共同追求。",
+        "visual_query": "Temple of Heaven Beijing architecture",
+        "key_label": "多元一體 · 生生不息"
+      },
+      {
+        "narration": "今天，從甲骨文占星到天宮太空站巡遊星海，古人的飛天夢正一步步化為現實！",
+        "visual_query": "Tiangong space station China orbit",
+        "key_label": "從仰望星空到漫步星海"
+      },
+      {
+        "narration": "中華五千年系列還會繼續深入更多傳奇人物與戰役！訂閱頻道，留言點播你想看的故事！",
+        "visual_query": "China ancient architecture palace sunset",
+        "key_label": "訂閱追更 · 更多歷史傳奇"
       }
     ]
   }
 ]
+
