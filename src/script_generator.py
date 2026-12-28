@@ -106,10 +106,19 @@ JSON 格式範例：
         from google import genai
 
         client = genai.Client(api_key=GEMINI_API_KEY)
-        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
-        episode = _extract_json_object(resp.text)
-        episode["episode"] = next_ep_num
-        return episode
+        candidates = list(dict.fromkeys([GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash-lite"]))
+        last_err: Exception | None = None
+        for model_name in candidates:
+            try:
+                resp = client.models.generate_content(model=model_name, contents=prompt)
+                episode = _extract_json_object(resp.text)
+                episode["episode"] = next_ep_num
+                episode.setdefault("series_name", "中華五千年")
+                episode.setdefault("series_episode", next_series_ep)
+                return episode
+            except Exception as exc:
+                last_err = exc
+        raise RuntimeError(f"All Gemini models failed: {last_err}")
 
     if GROQ_API_KEY:
         from groq import Groq
