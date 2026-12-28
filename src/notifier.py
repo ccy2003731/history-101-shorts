@@ -11,7 +11,7 @@ def send_hold_notification_email(episode_num: int, title: str, video_id: str | N
     """Send completion email to NOTIFY_EMAIL when EP36 finishes (requires Gmail App Password in secrets)."""
     to_email = os.getenv("NOTIFY_EMAIL", "ccy4687@gmail.com").strip()
     smtp_user = os.getenv("NOTIFY_SMTP_USER", "").strip()
-    smtp_pass = os.getenv("NOTIFY_SMTP_APP_PASSWORD", "").strip()
+    smtp_pass = "".join(os.getenv("NOTIFY_SMTP_APP_PASSWORD", "").split())
 
     if not (to_email and smtp_user and smtp_pass):
         print("  [Notify] SMTP credentials not configured; skipped completion email.")
@@ -33,9 +33,15 @@ def send_hold_notification_email(episode_num: int, title: str, video_id: str | N
     )
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
-            server.login(smtp_user, smtp_pass)
-            server.send_message(msg)
+        try:
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
+        except Exception:
+            with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
+                server.starttls()
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
         print(f"  [Notify] Sent EP{episode_num:02d} completion email to {to_email}")
         return True
     except Exception as exc:
