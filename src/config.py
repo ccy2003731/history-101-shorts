@@ -46,6 +46,9 @@ MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.24"))
 YOUTUBE_PRIVACY_STATUS = os.getenv("YOUTUBE_PRIVACY_STATUS", "public")  # public | unlisted | private
 YOUTUBE_CATEGORY_ID = os.getenv("YOUTUBE_CATEGORY_ID", "27")  # 27 = Education
 
+# Pause automation after reaching this episode number (0 = no limit / infinite AI mode)
+HOLD_AFTER_EPISODE = int(os.getenv("HOLD_AFTER_EPISODE", "36"))
+
 
 def get_voice_for_episode(episode_number: int, override_voice: str | None = None) -> tuple[str, str]:
     """Return (voice_name, label). Odd episodes = Female, Even episodes = Male."""

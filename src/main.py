@@ -8,8 +8,14 @@ import os
 import shutil
 from pathlib import Path
 
-from src.config import OUTPUT_DIR, YOUTUBE_PRIVACY_STATUS, ensure_directories, get_voice_for_episode
-from src.script_generator import get_episode_for_run, mark_episode_generated
+from src.config import (
+    HOLD_AFTER_EPISODE,
+    OUTPUT_DIR,
+    YOUTUBE_PRIVACY_STATUS,
+    ensure_directories,
+    get_voice_for_episode,
+)
+from src.script_generator import get_episode_for_run, load_state, mark_episode_generated
 from src.tts_engine import synthesize_scene_audio
 from src.video_renderer import render_short_video
 from src.visual_fetcher import get_scene_background
@@ -38,8 +44,18 @@ def produce_one_short(
     privacy: str = YOUTUBE_PRIVACY_STATUS,
     voice: str | None = None,
     keep_temp: bool = False,
-) -> Path:
+) -> Path | None:
     ensure_directories()
+    if episode_number is None and not force_ai and HOLD_AFTER_EPISODE > 0:
+        state = load_state()
+        next_idx = int(state.get("next_episode_index", 0))
+        if next_idx >= HOLD_AFTER_EPISODE:
+            print(
+                f"\n=== [HOLD] Completed up to Episode {HOLD_AFTER_EPISODE:02d} (中華五千年 finale). "
+                "Paused cleanly while waiting for your next series order! ===\n"
+            )
+            return None
+
     episode, curriculum_idx = get_episode_for_run(episode_number=episode_number, force_ai=force_ai)
     ep_num = int(episode["episode"])
     slug = episode["year_short"].replace(" ", "_")
@@ -97,6 +113,12 @@ def produce_one_short(
             print("  [YouTube] Skipped upload: YouTube credentials not set yet (MP4 saved locally).")
 
     mark_episode_generated(curriculum_idx, ep_num, str(output_mp4.name), video_id)
+
+    if HOLD_AFTER_EPISODE > 0 and ep_num == HOLD_AFTER_EPISODE:
+        from src.notifier import send_hold_notification_email
+
+        print(f"  [Hold] Reached final episode EP{ep_num:02d}. Future scheduled runs will pause until next order.")
+        send_hold_notification_email(ep_num, episode["title"], video_id)
 
     if not keep_temp and work_dir.exists():
         shutil.rmtree(work_dir, ignore_errors=True)

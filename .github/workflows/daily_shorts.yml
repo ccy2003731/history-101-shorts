@@ -47,6 +47,10 @@ jobs:
           TTS_VOICE_MALE: ${{ vars.TTS_VOICE_MALE || 'zh-CN-YunjianNeural' }}
           MUSIC_VOLUME: ${{ vars.MUSIC_VOLUME || '0.24' }}
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          HOLD_AFTER_EPISODE: ${{ vars.HOLD_AFTER_EPISODE || '36' }}
+          NOTIFY_EMAIL: ${{ vars.NOTIFY_EMAIL || 'ccy4687@gmail.com' }}
+          NOTIFY_SMTP_USER: ${{ secrets.NOTIFY_SMTP_USER }}
+          NOTIFY_SMTP_APP_PASSWORD: ${{ secrets.NOTIFY_SMTP_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -69,6 +73,7 @@ jobs:
             output/*.mp4
             output/*.metadata.json
           retention-days: 14
+          if-no-files-found: ignore
 
       - name: Save chronological episode progress
         run: |
