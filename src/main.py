@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import shutil
@@ -15,11 +16,21 @@ from src.config import (
     ensure_directories,
     get_voice_for_episode,
 )
-from src.script_generator import get_episode_for_run, load_state, mark_episode_generated
+from src.script_generator import get_episode_for_run, load_state, mark_episode_generated, save_state
 from src.tts_engine import synthesize_scene_audio
 from src.video_renderer import render_short_video
 from src.visual_fetcher import get_scene_background
 from src.youtube_uploader import build_youtube_description, has_youtube_credentials, upload_short_to_youtube
+
+MYT_TZ = dt.timezone(dt.timedelta(hours=8))
+
+
+def current_myt_slot_key() -> str:
+    """Bucket current Malaysia time (UTC+8) into a 4-hour slot key (e.g. '2026-12-29_09')."""
+    now_myt = dt.datetime.now(MYT_TZ)
+    # 4 daily slots around 09:00, 13:00, 17:00, 21:00 MYT -> bucket by 4-hour block
+    bucket_hour = ((now_myt.hour - 1) // 4) * 4 + 1
+    return f"{now_myt.strftime('%Y-%m-%d')}_{bucket_hour:02d}"
 
 
 def load_dotenv_if_present() -> None:
@@ -44,10 +55,17 @@ def produce_one_short(
     privacy: str = YOUTUBE_PRIVACY_STATUS,
     voice: str | None = None,
     keep_temp: bool = False,
+    slot_guard: bool = False,
 ) -> Path | None:
     ensure_directories()
+    state = load_state()
+
+    slot_key = current_myt_slot_key()
+    if slot_guard and state.get("last_scheduled_slot") == slot_key:
+        print(f"\n=== [SKIP] Slot {slot_key} already completed by primary cron run. No duplicate upload! ===\n")
+        return None
+
     if episode_number is None and not force_ai and HOLD_AFTER_EPISODE > 0:
-        state = load_state()
         next_idx = int(state.get("next_episode_index", 0))
         if next_idx >= HOLD_AFTER_EPISODE:
             print(
@@ -113,6 +131,10 @@ def produce_one_short(
             print("  [YouTube] Skipped upload: YouTube credentials not set yet (MP4 saved locally).")
 
     mark_episode_generated(curriculum_idx, ep_num, str(output_mp4.name), video_id)
+    if slot_guard:
+        updated_state = load_state()
+        updated_state["last_scheduled_slot"] = slot_key
+        save_state(updated_state)
 
     if HOLD_AFTER_EPISODE > 0 and ep_num == HOLD_AFTER_EPISODE:
         from src.notifier import send_hold_notification_email
@@ -138,6 +160,7 @@ def main() -> None:
     parser.add_argument("--privacy", default=YOUTUBE_PRIVACY_STATUS, choices=["private", "unlisted", "public"])
     parser.add_argument("--voice", default=None, help="Optional edge-tts voice override (default: odd=female, even=male)")
     parser.add_argument("--keep-temp", action="store_true", help="Keep intermediate render files")
+    parser.add_argument("--slot-guard", action="store_true", help="Skip if current 4-hour MYT slot already ran")
     args = parser.parse_args()
 
     for i in range(args.count):
@@ -149,6 +172,7 @@ def main() -> None:
             privacy=args.privacy,
             voice=args.voice,
             keep_temp=args.keep_temp,
+            slot_guard=args.slot_guard,
         )
 
 

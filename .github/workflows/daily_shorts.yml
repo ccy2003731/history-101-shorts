@@ -2,9 +2,9 @@ name: Daily History 101 Mandarin Shorts (4x/day)
 
 on:
   schedule:
-    # Off-peak minute (:42) avoids GitHub's heavy :00 queue delay so uploads land right around
-    # 09:00, 13:00, 17:00, 21:00 Malaysia time (UTC+8)
-    - cron: '42 0,4,8,12 * * *'
+    # Primary (:07) + automatic 30-min backup (:37) at 09:07, 13:07, 17:07, 21:07 MYT (UTC+8).
+    # Avoids midnight UTC (00:xx) storm; --slot-guard prevents duplicates if primary already succeeded!
+    - cron: '7,37 1,5,9,13 * * *'
   workflow_dispatch:
     inputs:
       count:
@@ -16,6 +16,10 @@ on:
         type: boolean
         required: false
         default: true
+
+concurrency:
+  group: history-101-shorts-upload
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -61,10 +65,14 @@ jobs:
         run: |
           COUNT="${{ github.event.inputs.count || '1' }}"
           UPLOAD_FLAG="--upload"
+          SLOT_FLAG=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            SLOT_FLAG="--slot-guard"
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.upload }}" = "false" ]; then
             UPLOAD_FLAG=""
           fi
-          python -m src.main --count "$COUNT" $UPLOAD_FLAG
+          python -m src.main --count "$COUNT" $UPLOAD_FLAG $SLOT_FLAG
 
       - name: Upload generated MP4 as downloadable Artifact
         uses: actions/upload-artifact@v4
