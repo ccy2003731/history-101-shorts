@@ -1,5 +1,5 @@
 {
-  "next_episode_index": 6,
+  "next_episode_index": 7,
   "generated_episodes": [
     {
       "episode": 1,
@@ -30,7 +30,12 @@
       "episode": 6,
       "video_path": "History101_EP06_221_BC.mp4",
       "youtube_video_id": "LLdAbnJ0gII"
+    },
+    {
+      "episode": 7,
+      "video_path": "History101_EP07_44_BC.mp4",
+      "youtube_video_id": "Ba1e2sZJdbs"
     }
   ],
-  "last_scheduled_slot": "2026-12-29_17"
+  "last_scheduled_slot": "2026-12-29_21"
 }
