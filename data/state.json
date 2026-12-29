@@ -1,5 +1,5 @@
 {
-  "next_episode_index": 5,
+  "next_episode_index": 6,
   "generated_episodes": [
     {
       "episode": 1,
@@ -25,7 +25,12 @@
       "episode": 5,
       "video_path": "History101_EP05_334_BC.mp4",
       "youtube_video_id": "81ieyH-LdNE"
+    },
+    {
+      "episode": 6,
+      "video_path": "History101_EP06_221_BC.mp4",
+      "youtube_video_id": "LLdAbnJ0gII"
     }
   ],
-  "last_scheduled_slot": "2026-12-29_13"
+  "last_scheduled_slot": "2026-12-29_17"
 }
