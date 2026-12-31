@@ -1,5 +1,5 @@
 {
-  "next_episode_index": 12,
+  "next_episode_index": 13,
   "generated_episodes": [
     {
       "episode": 1,
@@ -60,7 +60,12 @@
       "episode": 12,
       "video_path": "History101_EP12_618_AD.mp4",
       "youtube_video_id": "jzbrZA-yJnI"
+    },
+    {
+      "episode": 13,
+      "video_path": "History101_EP13_830_AD.mp4",
+      "youtube_video_id": "EKMMlArEBCw"
     }
   ],
-  "last_scheduled_slot": "2026-12-31_09"
+  "last_scheduled_slot": "2026-12-31_13"
 }
