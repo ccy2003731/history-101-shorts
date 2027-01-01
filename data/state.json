@@ -1,5 +1,5 @@
 {
-  "next_episode_index": 16,
+  "next_episode_index": 17,
   "generated_episodes": [
     {
       "episode": 1,
@@ -80,7 +80,12 @@
       "episode": 16,
       "video_path": "History101_EP16_1492_AD.mp4",
       "youtube_video_id": "pTp4XjAPmEw"
+    },
+    {
+      "episode": 17,
+      "video_path": "History101_EP17_1769_AD.mp4",
+      "youtube_video_id": "yfLVAOOP6E0"
     }
   ],
-  "last_scheduled_slot": "2027-01-01_09"
+  "last_scheduled_slot": "2027-01-01_13"
 }
