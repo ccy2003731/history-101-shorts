@@ -1,5 +1,5 @@
 {
-  "next_episode_index": 21,
+  "next_episode_index": 22,
   "generated_episodes": [
     {
       "episode": 1,
@@ -105,7 +105,12 @@
       "episode": 21,
       "video_path": "History101_EP21_1600_BC.mp4",
       "youtube_video_id": "_wZG12kdQD8"
+    },
+    {
+      "episode": 22,
+      "video_path": "History101_EP22_770_BC.mp4",
+      "youtube_video_id": "xEl3QI1FjHw"
     }
   ],
-  "last_scheduled_slot": "2027-01-02_13"
+  "last_scheduled_slot": "2027-01-02_17"
 }
